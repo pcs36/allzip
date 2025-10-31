@@ -1,0 +1,159 @@
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice
+$ git init
+Initialized empty Git repository in D:/git-branch-practice/.git/
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ ls -la
+total 8
+drwxr-xr-x 1 PC 197121 0 Oct 18 21:09 ./
+drwxr-xr-x 1 PC 197121 0 Oct 18 21:08 ../
+drwxr-xr-x 1 PC 197121 0 Oct 18 21:09 .git/
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git add .
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git commit -m "Initial commit"
+[master (root-commit) 82c6eae] Initial commit
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 1.txt
+ create mode 100644 2.txt
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git log
+commit 82c6eae78e82eb29cf5dbc040f146ead3ca68cfc (HEAD -> master)
+Author: pratapsantra <pratapsantra18@gmail.com>
+Date:   Sat Oct 18 21:10:52 2025 +0530
+
+    Initial commit
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git remote add origin https://github.com/pratapsantra/git-tutorial.git
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git push -u origin master
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 214 bytes | 214.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/pratapsantra/git-tutorial.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git branch
+* master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git branch login-system
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git branch
+  login-system
+* master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git checkout login-system
+Switched to branch 'login-system'
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git branch
+* login-system
+  master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git status
+On branch login-system
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        3.txt
+
+nothing added to commit but untracked files present (use "git add" to track
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git status
+On branch login-system
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   1.txt
+        modified:   2.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        3.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git add .
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git commit -m "Added login system"
+[login-system ffe3b6d] Added login system
+ 3 files changed, 2 insertions(+)
+ create mode 100644 3.txt
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git branch
+* login-system
+  master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git push origin login-system
+Enumerating objects: 7, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (4/4), 316 bytes | 158.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'login-system' on GitHub by visiting:
+remote:      https://github.com/pratapsantra/git-tutorial/pull/new/login-
+system
+remote:
+To https://github.com/pratapsantra/git-tutorial.git
+ * [new branch]      login-system -> login-system
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git branch
+* login-system
+  master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (login-system)
+$ git checkout master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git branch
+  login-system
+* master
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$ git merge login-system
+Updating 82c6eae..ffe3b6d
+Fast-forward
+ 1.txt | 1 +
+ 2.txt | 1 +
+ 3.txt | 0
+ 3 files changed, 2 insertions(+)
+ create mode 100644 3.txt
+
+PC@DESKTOP-083Q3R6 MINGW64 /d/git-branch-practice (master)
+$
